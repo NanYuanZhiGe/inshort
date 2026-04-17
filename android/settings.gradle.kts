@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "inshort"
 include(":app")
+include(":basePlugin")
