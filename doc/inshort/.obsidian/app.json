@@ -1,4 +1,9 @@
 {
   "promptDelete": false,
-  "attachmentFolderPath": "static"
+  "attachmentFolderPath": "static",
+  "autoPairMarkdown": false,
+  "autoPairBrackets": false,
+  "spellcheck": false,
+  "showInlineTitle": false,
+  "readableLineLength": false
 }

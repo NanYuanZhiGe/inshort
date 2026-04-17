@@ -4,19 +4,22 @@
     "type": "split",
     "children": [
       {
-        "id": "dd27682e6da88bab",
+        "id": "a95a5232a81037fc",
         "type": "tabs",
         "children": [
           {
-            "id": "79f50c00a3c9f9df",
+            "id": "4673344f9bd000e5",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Excalidraw/function.excalidraw.md"
+                "file": "插件机制.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
               },
-              "icon": "excalidraw-icon",
-              "title": "function.excalidraw"
+              "icon": "lucide-file",
+              "title": "插件机制"
             }
           }
         ]
@@ -61,16 +64,6 @@
               "icon": "lucide-search",
               "title": "搜索"
             }
-          },
-          {
-            "id": "e0ab23202281dc9a",
-            "type": "leaf",
-            "state": {
-              "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
-            }
           }
         ]
       }
@@ -87,90 +80,49 @@
         "type": "tabs",
         "children": [
           {
-            "id": "cf763ec45090823e",
-            "type": "leaf",
-            "state": {
-              "type": "backlink",
-              "state": {
-                "file": "Excalidraw/function.excalidraw.md",
-                "collapseAll": false,
-                "extraContext": false,
-                "sortOrder": "alphabetical",
-                "showSearch": false,
-                "searchQuery": "",
-                "backlinkCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "function.excalidraw 的反向链接列表"
-            }
-          },
-          {
-            "id": "45a1486eab9199e7",
-            "type": "leaf",
-            "state": {
-              "type": "outgoing-link",
-              "state": {
-                "file": "Excalidraw/function.excalidraw.md",
-                "linksCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "function.excalidraw 的出链列表"
-            }
-          },
-          {
-            "id": "8cedc9c12040f3f8",
-            "type": "leaf",
-            "state": {
-              "type": "tag",
-              "state": {
-                "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
-            }
-          },
-          {
             "id": "1acf9ae0c3ef7009",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "Excalidraw/function.excalidraw.md",
+                "file": "插件机制.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "function.excalidraw 的大纲"
+              "title": "插件机制 的大纲"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
-      "switcher:打开快速切换": false,
-      "graph:查看关系图谱": false,
       "canvas:新建白板": false,
-      "daily-notes:打开/创建今天的日记": false,
-      "templates:插入模板": false,
       "command-palette:打开命令面板": false,
       "obsidian-excalidraw-plugin:新建绘图文件": false
     }
   },
-  "active": "f3ab7536c4d565dc",
+  "active": "4673344f9bd000e5",
   "lastOpenFiles": [
-    "欢迎.md",
+    "static/Pasted image 20260417165017.png",
+    "static/Pasted image 20260417164910.png",
+    "插件机制.md",
+    "static/Pasted image 20260417163522.png",
+    "static/Pasted image 20260417163411.png",
+    "static/Pasted image 20260417163217.png",
+    "static/Pasted image 20260417163038.png",
+    "static/Pasted image 20260417162305.png",
+    "static/Pasted image 20260417161959.png",
+    "static/Pasted image 20260417161636.png",
+    "配色方案.md",
     "Excalidraw/function.excalidraw.md",
+    "未命名.md",
+    "欢迎.md",
     "Excalidraw",
     "static"
   ]
