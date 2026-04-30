@@ -2,10 +2,10 @@ package dao
 
 import (
 	"com.nyzg.inshort/internal/constant"
-	"database/sql"
 	"fmt"
 	"github.com/bytedance/gopkg/util/logger"
-	_ "github.com/glebarez/go-sqlite"
+	"github.com/glebarez/sqlite"
+	"gorm.io/gorm"
 	"os"
 	"runtime"
 	"sync"
@@ -15,84 +15,81 @@ import (
 type SQLite struct {
 }
 
-var dbLock sync.Once
+type TestPO struct {
+	ID   int64  `gorm:"primaryKey;autoIncrement"`
+	Name string `gorm:"default:no name"`
+}
 
-func (s *SQLite) createDatabase(pool *sql.DB) {
-	dbLock.Do(func() {
-		dbs := []string{
-			"testTb(id integer primary key autoincrement,name text default 'no name')",
-		}
-		for i := 0; i < len(dbs); i++ {
-			_, err := pool.Exec(fmt.Sprintf("CREATE TABLE IF NOT EXISTS %s", dbs[i]))
-			if err != nil {
-				logger.Error(fmt.Sprintf("SQLite数据库测试创建数据库失败(%s)！", dbs[i]), err)
-				os.Exit(constant.IO_ERROR)
-			}
-		}
-	})
+func (TestPO) TableName() string {
+	return "testTb"
 }
 
 var (
-	pool *sql.DB
-	once sync.Once
+	gormDB     *gorm.DB
+	once       sync.Once
+	createOnce sync.Once
 )
 
-func (s *SQLite) GetPool() *sql.DB {
-	once.Do(func() {
-		db, err := sql.Open("sqlite", "data/msg.db")
+func (s *SQLite) createDatabase() {
+	createOnce.Do(func() {
+		// ORM 自动建表！！！
+		err := gormDB.AutoMigrate(&TestPO{})
 		if err != nil {
-			logger.Error("SQLite创建数据库data.msg.db失败！", err)
+			logger.Error("SQLite 自动建表失败！", err)
 			os.Exit(constant.IO_ERROR)
 		}
-		db.SetMaxOpenConns(1)
-		db.SetMaxIdleConns(runtime.NumCPU() * 2)
-		db.SetConnMaxIdleTime(90 * time.Second)
-		db.SetConnMaxLifetime(60 * time.Second)
-
-		_, err1 := db.Exec("PRAGMA journal_mode=WAL")
-		_, err2 := db.Exec("PRAGMA busy_timeout=5000")
-		_, err3 := db.Exec("PRAGMA synchronous=NORMAL")
-		if err1 != nil || err2 != nil || err3 != nil {
-			logger.Error("SQLite数据库无法进行一些设置！", err1, err2, err3)
-			os.Exit(constant.IO_ERROR)
-		}
-		pool = db
-		s.createDatabase(pool)
 	})
-	return pool
+}
+
+func (s *SQLite) GetPool() *gorm.DB {
+	once.Do(func() {
+		// 打开 SQLite
+		db, err := gorm.Open(sqlite.Open("data/msg.db"), &gorm.Config{})
+		if err != nil {
+			logger.Error("SQLite 创建数据库失败！", err)
+			os.Exit(constant.IO_ERROR)
+		}
+
+		sqlDB, err := db.DB()
+		if err != nil {
+			logger.Error("获取底层连接失败", err)
+			os.Exit(constant.IO_ERROR)
+		}
+
+		sqlDB.SetMaxOpenConns(1)
+		sqlDB.SetMaxIdleConns(runtime.NumCPU() * 2)
+		sqlDB.SetConnMaxIdleTime(90 * time.Second)
+		sqlDB.SetConnMaxLifetime(60 * time.Second)
+
+		db.Exec("PRAGMA journal_mode=WAL")
+		db.Exec("PRAGMA busy_timeout=5000")
+		db.Exec("PRAGMA synchronous=NORMAL")
+
+		gormDB = db
+		s.createDatabase()
+	})
+
+	return gormDB
 }
 
 func (s *SQLite) Test() {
-	p := s.GetPool()
-	_, err := p.Exec("DELETE FROM testTb")
-	if err != nil {
-		logger.Error("SQLite数据库删除数据失败！", err)
-		os.Exit(constant.IO_ERROR)
-	}
-	var nameArray = []string{"小红", "Amy", "小白"}
-	for i := 0; i < len(nameArray); i++ {
-		_, err := p.Exec(fmt.Sprintf("INSERT INTO testTb VALUES (null,'%s')", nameArray[i]))
+	db := s.GetPool()
+
+	db.Exec("DELETE FROM testTb")
+
+	nameArray := []string{"小红", "Amy", "小白"}
+	for _, name := range nameArray {
+		err := db.Create(&TestPO{Name: name}).Error
 		if err != nil {
-			logger.Error("SQLite数据库测试插入数据失败！", err)
+			logger.Error("插入数据失败", err)
 			os.Exit(constant.IO_ERROR)
 		}
-	}
-	r, err := p.Query("SELECT * FROM testTb")
-	if err != nil {
-		logger.Error("SQLute数据库读取数据失败！", err)
-		os.Exit(constant.IO_ERROR)
 	}
 
-	for r.Next() {
-		var id int64
-		var name string
-		err = r.Scan(&id, &name)
-		if err != nil {
-			_ = r.Close()
-			logger.Error("SQLute数据库迭代获取数据失败！", err)
-			os.Exit(constant.IO_ERROR)
-		}
-		logger.Info(fmt.Sprintf("id: %d, name: %s", id, name))
+	var list []TestPO
+	db.Find(&list)
+
+	for _, v := range list {
+		logger.Info(fmt.Sprintf("id: %d, name: %s", v.ID, v.Name))
 	}
-	_ = r.Close()
 }
