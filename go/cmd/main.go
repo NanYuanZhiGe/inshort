@@ -15,16 +15,16 @@ import (
 
 func main() {
 	//----------初始化--------------
-	logger.Init()    //初始化logger
-	err := db.Init() //初始化数据库
-	if err != nil {
-		fmt.Println("无法加载数据库：", err)
-		os.Exit(constant.DB_ERROR)
-	}
+	logger.Init() //初始化logger
 	cfg, err := config.GetConf()
 	if err != nil {
 		fmt.Println("无法加载配置文件，无法启动程序")
 		os.Exit(constant.FILE_ERROR)
+	}
+	err = db.Init(cfg) //初始化数据库
+	if err != nil {
+		fmt.Println("无法加载数据库：", err)
+		os.Exit(constant.DB_ERROR)
 	}
 	//----------监听信号---------------
 	quit := make(chan os.Signal, 1)

@@ -12,6 +12,7 @@ import (
 type Config struct {
 	Application Application `yaml:"application"`
 	Gin         Gin         `yaml:"gin"`
+	DB          DB          `yaml:"db"`
 }
 
 type Application struct {
@@ -21,6 +22,11 @@ type Application struct {
 type Gin struct {
 	Release string `yaml:"release"`
 	Port    int    `yaml:"port"`
+}
+
+type DB struct {
+	MaxConn int `yaml:"maxConn"`
+	MaxIdle int `yaml:"maxIdle"`
 }
 
 var (

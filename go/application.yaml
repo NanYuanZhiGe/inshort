@@ -4,3 +4,7 @@ application:
 gin:
   mode: "release"
   port: 8080
+
+db:
+  maxConn: 20
+  maxIdle: 4
