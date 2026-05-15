@@ -1,3 +1,6 @@
 application:
   name: "InShort Go App"
+
+gin:
+  mode: "release"
   port: 8080

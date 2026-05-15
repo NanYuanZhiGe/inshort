@@ -1,6 +1,7 @@
 package config
 
 import (
+	"com.nyzg.inshort/internal/constant"
 	"errors"
 	"fmt"
 	"gopkg.in/yaml.v3"
@@ -10,11 +11,16 @@ import (
 
 type Config struct {
 	Application Application `yaml:"application"`
+	Gin         Gin         `yaml:"gin"`
 }
 
 type Application struct {
 	Name string `yaml:"name"`
-	Port int    `yaml:"port"`
+}
+
+type Gin struct {
+	Release string `yaml:"release"`
+	Port    int    `yaml:"port"`
 }
 
 var (
@@ -33,16 +39,16 @@ func GetConf() (*Config, error) {
 
 func loadConfig() {
 	configOnce.Do(func() {
-		data, err := os.ReadFile("config/application.yaml")
+		data, err := os.ReadFile("application.yaml")
 		if err != nil {
-			fmt.Println("操作系统尝试读取config/application.yaml出错，请检查文件是否存在")
+			fmt.Println("操作系统尝试读取application.yaml出错，请检查文件是否存在")
 			fmt.Println(err)
-			os.Exit(-1)
+			os.Exit(constant.IO_ERROR)
 		}
 		config = new(Config)
 		err = yaml.Unmarshal(data, config)
 		if err != nil {
-			fmt.Println("解析config/application.yaml出错，请检查配置类和配置文件是否一一对应")
+			fmt.Println("解析application.yaml出错，请检查配置类和配置文件是否一一对应")
 			os.Exit(-2)
 		}
 	})
